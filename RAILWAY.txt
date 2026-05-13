@@ -1,0 +1,28 @@
+Railway deployment (Team Task Manager)
+
+1) Push this folder (team-task-manager) to a Git repository, or set Railway root directory to "team-task-manager" if the repo contains other files.
+
+2) In Railway: New Project → Deploy from GitHub → select the repo.
+
+3) Add the PostgreSQL plugin. Railway injects DATABASE_URL into the service (almost always
+   postgresql://...). Prisma 5 + @prisma/client in this app expects that direct URL — do not
+   substitute prisma+postgres:// unless you run `npx prisma dev` and know you need the HTTP tunnel.
+
+4) In Variables, add JWT_SECRET = a long random string (32+ characters).
+
+5) Deploy. Build runs: prisma generate, prisma migrate deploy, next build.
+   If migrate fails on first build, confirm Postgres is attached and DATABASE_URL exists, then redeploy.
+
+6) Open the public URL. Sign up, create a project, invite members by email (they must register first), manage tasks.
+
+Local development
+
+- Copy .env.example to .env.
+- Start the database:
+    npm run db:ensure
+  (needs Docker Desktop with `docker` in PATH; starts `docker-compose.yml` and runs migrations.)
+  If you have no Docker, use a cloud Postgres URL in .env (see DATABASE.txt).
+- Run: npm run dev
+
+Use a normal postgresql:// DATABASE_URL. Do not use prisma+postgres:// here unless you run the matching Prisma dev proxy; otherwise you will see "fetch failed".
+

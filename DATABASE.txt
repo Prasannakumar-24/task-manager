@@ -1,0 +1,21 @@
+Fixing "Can't reach database server at localhost:5432"
+
+That message means nothing is listening on the host/port in your DATABASE_URL.
+
+Option A — Docker (recommended if you have Docker Desktop)
+  cd team-task-manager
+  npm run db:ensure
+
+That runs `docker compose up -d`, waits for the port, then `prisma migrate deploy`.
+
+Option B — Docker only (you run migrate yourself)
+  docker compose up -d
+  npx prisma migrate deploy
+
+Option C — No Docker
+  - Install PostgreSQL for Windows and create database `team_task_manager` with user/password matching DATABASE_URL, OR
+  - Create a free database at https://neon.tech and set DATABASE_URL in .env to the full `postgresql://...` string (often includes `?sslmode=require`).
+
+Then: npm run dev
+
+Railway production: attach the Postgres plugin; DATABASE_URL is set automatically.
